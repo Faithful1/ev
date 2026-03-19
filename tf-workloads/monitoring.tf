@@ -1,10 +1,11 @@
 resource "google_monitoring_notification_channel" "email" {
-  display_name = "${local.prefix}-alerting-email-${var.env}"
+  for_each     = toset(var.alert_emails)
+  display_name = "${local.prefix}-alerting-${each.value}-${var.env}"
   type         = "email"
   project      = var.project_id
 
   labels = {
-    email_address = var.alert_email
+    email_address = each.value
   }
 }
 
@@ -61,7 +62,7 @@ resource "google_monitoring_alert_policy" "keycloak_uptime" {
     }
   }
 
-  notification_channels = [google_monitoring_notification_channel.email.name]
+  notification_channels = [for ch in google_monitoring_notification_channel.email : ch.name]
 }
 
 # -------------------------------------------------------------
@@ -104,5 +105,5 @@ resource "google_monitoring_alert_policy" "keycloak_failed_logins" {
     }
   }
 
-  notification_channels = [google_monitoring_notification_channel.email.name]
+  notification_channels = [for ch in google_monitoring_notification_channel.email : ch.name]
 }

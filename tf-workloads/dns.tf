@@ -12,11 +12,19 @@ resource "google_dns_record_set" "keycloak" {
   rrdatas      = [google_compute_global_address.keycloak_ingress.address]
 }
 
-resource "google_compute_managed_ssl_certificate" "keycloak" {
-  name    = "${local.prefix}-keycloak-cert-${var.env}"
-  project = var.project_id
-
-  managed {
-    domains = ["keycloak.trial.envdevel.com"]
+# GKE ManagedCertificate CRD (not a GCP compute SSL cert)
+resource "kubernetes_manifest" "keycloak_managed_cert" {
+  manifest = {
+    apiVersion = "networking.gke.io/v1"
+    kind       = "ManagedCertificate"
+    metadata = {
+      name      = "${local.prefix}-keycloak-cert-${var.env}"
+      namespace = "${local.prefix}-keycloak-${var.env}"
+    }
+    spec = {
+      domains = ["keycloak.trial.envdevel.com"]
+    }
   }
+
+  depends_on = [kubernetes_namespace.keycloak]
 }

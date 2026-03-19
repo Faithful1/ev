@@ -12,4 +12,7 @@ cloudsql_tier      = "db-custom-2-4096"
 cloudsql_ha        = true
 cloudsql_disk_size = 20
 
-alert_email = "team.cloudplatform@engelvoelkers.com"
+alert_emails = [
+  "team.cloudplatform@engelvoelkers.com",
+  "faithfulanere@gmail.com",
+]

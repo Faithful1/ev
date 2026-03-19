@@ -12,4 +12,7 @@ cloudsql_tier      = "db-f1-micro"
 cloudsql_ha        = false
 cloudsql_disk_size = 10
 
-alert_email = "team.cloudplatform@engelvoelkers.com"
+alert_emails = [
+  "team.cloudplatform@engelvoelkers.com",
+  "faithfulanere@gmail.com",
+]

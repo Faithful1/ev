@@ -1,5 +1,20 @@
 repos:
-  - repo: https://github.com/antonbabenko/pre-commit-tf
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
     rev: v1.105.0
     hooks:
+      - id: terraform_fmt
+        args:
+          - --args=-recursive
+          - --args=-diff
+
+      - id: terraform_validate
+        args:
+          - --args=-json
+          - --hook-config=--retry-once-with-cleanup=true
+
       - id: terraform_docs
+        args:
+          - --hook-config=--path-to-file=README.md
+          - --hook-config=--add-to-existing-file=true
+          - --hook-config=--create-file-if-not-exist=true
+          - --args=--lockfile=false
