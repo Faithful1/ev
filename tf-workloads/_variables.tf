@@ -71,3 +71,8 @@ variable "cloudsql_disk_size" {
   type        = number
   default     = 10
 }
+
+variable "alert_email" {
+  description = "Email for monitoring alert notifications"
+  type        = string
+}
