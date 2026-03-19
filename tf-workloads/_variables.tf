@@ -41,3 +41,9 @@ variable "iam_user_roles" {
   type        = map(list(string))
   default     = {}
 }
+
+variable "master_cidr" {
+  description = "CIDR for GKE master nodes (must be /28)"
+  type        = string
+  default     = "172.16.0.0/28"
+}
