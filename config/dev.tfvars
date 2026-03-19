@@ -7,3 +7,7 @@ iam_user_roles = {
     "roles/servicenetworking.networksAdmin",
   ]
 }
+
+cloudsql_tier      = "db-f1-micro"
+cloudsql_ha        = false
+cloudsql_disk_size = 10

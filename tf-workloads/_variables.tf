@@ -47,3 +47,27 @@ variable "master_cidr" {
   type        = string
   default     = "172.16.0.0/28"
 }
+
+variable "cloudsql_version" {
+  description = "CloudSQL PostgreSQL version"
+  type        = string
+  default     = "POSTGRES_15"
+}
+
+variable "cloudsql_tier" {
+  description = "CloudSQL machine tier"
+  type        = string
+  default     = "db-f1-micro"
+}
+
+variable "cloudsql_ha" {
+  description = "Enable high availability for CloudSQL"
+  type        = bool
+  default     = false
+}
+
+variable "cloudsql_disk_size" {
+  description = "CloudSQL disk size in GB"
+  type        = number
+  default     = 10
+}
