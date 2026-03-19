@@ -29,8 +29,8 @@ resource "google_sql_database_instance" "main" {
     }
 
     maintenance_window {
-      day          = 3       # Wednesday (1=Mon, 7=Sun)
-      hour         = 3       # 3:00 AM UTC = 4:00 AM CET / 5:00 AM CEST
+      day  = 3 # Wednesday (1=Mon, 7=Sun)
+      hour = 3 # 3:00 AM UTC = 4:00 AM CET / 5:00 AM CEST
     }
 
     database_flags {

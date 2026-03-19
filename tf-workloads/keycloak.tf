@@ -28,17 +28,17 @@ resource "helm_release" "keycloak" {
 
   values = [
     templatefile("${path.module}/helm/keycloak-values.yaml.tpl", {
-      service_account_name    = kubernetes_service_account.keycloak.metadata[0].name
-      db_vendor               = "postgres"
-      db_host                 = "127.0.0.1"
-      db_port                 = 5432
-      db_name                 = google_sql_database.keycloak.name
-      db_user                 = google_sql_user.keycloak.name
-      db_password             = google_secret_manager_secret_version.cloudsql_keycloak_password.secret_data
+      service_account_name     = kubernetes_service_account.keycloak.metadata[0].name
+      db_vendor                = "postgres"
+      db_host                  = "127.0.0.1"
+      db_port                  = 5432
+      db_name                  = google_sql_database.keycloak.name
+      db_user                  = google_sql_user.keycloak.name
+      db_password              = google_secret_manager_secret_version.cloudsql_keycloak_password.secret_data
       cloudsql_connection_name = "${var.project_id}:${var.region}:${google_sql_database_instance.main.name}"
-      hostname                = "keycloak.trial.envdevel.com"
-      static_ip_name          = google_compute_global_address.keycloak_ingress.name
-      managed_cert_name       = "${local.prefix}-keycloak-cert-${var.env}"
+      hostname                 = "keycloak.trial.envdevel.com"
+      static_ip_name           = google_compute_global_address.keycloak_ingress.name
+      managed_cert_name        = "${local.prefix}-keycloak-cert-${var.env}"
     })
   ]
 

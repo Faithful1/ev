@@ -24,7 +24,7 @@ resource "google_container_cluster" "main" {
     channel = "REGULAR"
   }
 
-    # To avoid mondays and fridays
+  # To avoid mondays and fridays
   maintenance_policy {
     recurring_window {
       start_time = "2026-01-01T02:00:00Z"
