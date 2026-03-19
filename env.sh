@@ -23,5 +23,3 @@ export ENV PROJECT_ID TF_STATEBUCKET SERVICE_NAME TF_WORKSPACENAME
 gcloud config set project "${PROJECT_ID}"
 printf "\n  env:       %s\n  project:   %s\n  workspace: %s\n  bucket:    %s\n\n" \
   "${ENV}" "${PROJECT_ID}" "${TF_WORKSPACENAME}" "${TF_STATEBUCKET}"
-
-unset _env
