@@ -3,6 +3,8 @@ resource "google_compute_network" "main" {
   project                 = var.project_id
   auto_create_subnetworks = false
   routing_mode            = "REGIONAL"
+
+  depends_on = [google_project_service.main]
 }
 
 resource "google_compute_subnetwork" "main" {
@@ -59,4 +61,9 @@ resource "google_service_networking_connection" "private_vpc_connection" {
   network                 = google_compute_network.main.id
   service                 = "servicenetworking.googleapis.com"
   reserved_peering_ranges = [google_compute_global_address.private_services_range.name]
+
+  depends_on = [
+    google_project_service.main,
+    google_project_iam_member.user_roles,
+  ]
 }
