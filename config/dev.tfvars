@@ -14,3 +14,9 @@ gcp_service_list = [
   "cloudresourcemanager.googleapis.com",
   "certificatemanager.googleapis.com",
 ]
+
+iam_user_roles = {
+  "faithfulanere@gmail.com" = [
+    "roles/servicenetworking.networksAdmin",
+  ]
+}

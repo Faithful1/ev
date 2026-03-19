@@ -40,3 +40,9 @@ variable "gcp_service_list" {
   description = "List of GCP APIs to enable"
   type        = list(string)
 }
+
+variable "iam_user_roles" {
+  description = "Map of user email to list of IAM roles"
+  type        = map(list(string))
+  default     = {}
+}
